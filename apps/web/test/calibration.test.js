@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { gameAccuracy } from '../src/features/analysis/domain/accuracy.js';
+import { estimateElo } from '../src/features/analysis/domain/eloEstimate.js';
 import { CHESSCOM_CALIBRATION } from './fixtures/chesscomCalibration.js';
 
 /**
@@ -17,4 +18,12 @@ describe('calibration against Chess.com', () => {
     expect(rmse).toBeLessThan(6);
   });
 
+  it.each(CHESSCOM_CALIBRATION.filter((e) => e.chesscom.elo).map((e) => [e.player, e]))(
+    '%s estimated Elo',
+    (_player, entry) => {
+      const accuracy = gameAccuracy(entry.winLosses);
+      const elo = estimateElo({ accuracy, movesPlayed: entry.winLosses.length }).value;
+      expect(Math.abs(elo - entry.chesscom.elo)).toBeLessThan(400);
+    },
+  );
 });

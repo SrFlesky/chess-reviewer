@@ -177,7 +177,7 @@ export function buildSummary(reviews) {
       acpl: averageCentipawnLoss(own.map((r) => r.cpLoss)),
       counts,
       moves: own.length,
-      estimatedElo: estimateElo({ acpl: averageCentipawnLoss(own.map((r) => r.cpLoss)), movesPlayed: own.length }),
+      estimatedElo: estimateElo({ accuracy, movesPlayed: own.length }),
     };
   };
   return { w: forPlayer('w'), b: forPlayer('b') };

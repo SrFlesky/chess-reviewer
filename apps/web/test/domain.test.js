@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { gameAccuracy, moveAccuracy } from '../src/features/analysis/domain/accuracy.js';
 import { Classification, classifyMove } from '../src/features/analysis/domain/classification.js';
-import { acplEloModel, estimateElo } from '../src/features/analysis/domain/eloEstimate.js';
+import { accuracyEloModel, estimateElo } from '../src/features/analysis/domain/eloEstimate.js';
 import { isSacrifice } from '../src/features/analysis/domain/material.js';
 import {
   cpToWinPercent,
@@ -98,12 +98,9 @@ describe('accuracy & elo', () => {
     expect(gameAccuracy([0, 0, 0])).toBe(100);
     expect(gameAccuracy([0, 0, 30])).toBeLessThan(gameAccuracy([0, 0, 3]));
   });
-  it('estimates higher elo for lower ACPL', () => {
-    expect(acplEloModel.estimate({ acpl: 20 })).toBeGreaterThan(acplEloModel.estimate({ acpl: 80 }));
-    expect(estimateElo({ acpl: 45, movesPlayed: 30 })).toEqual({
-      value: expect.any(Number),
-      confidence: 'high',
-    });
+  it('estimates higher elo for higher accuracy', () => {
+    expect(accuracyEloModel.estimate({ accuracy: 95 })).toBeGreaterThan(accuracyEloModel.estimate({ accuracy: 60 }));
+    expect(estimateElo({ accuracy: 80, movesPlayed: 30 })).toEqual({ value: expect.any(Number), confidence: 'high' });
   });
 });
 
