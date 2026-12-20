@@ -171,13 +171,13 @@ export function buildSummary(reviews) {
     own.forEach((r) => {
       counts[r.classification] += 1;
     });
-    const acpl = averageCentipawnLoss(own.map((r) => r.cpLoss));
+    const accuracy = gameAccuracy(own.map((r) => r.winLoss));
     return {
-      accuracy: gameAccuracy(own.map((r) => r.accuracy)),
-      acpl,
+      accuracy,
+      acpl: averageCentipawnLoss(own.map((r) => r.cpLoss)),
       counts,
       moves: own.length,
-      estimatedElo: estimateElo({ acpl, movesPlayed: own.length }),
+      estimatedElo: estimateElo({ acpl: averageCentipawnLoss(own.map((r) => r.cpLoss)), movesPlayed: own.length }),
     };
   };
   return { w: forPlayer('w'), b: forPlayer('b') };

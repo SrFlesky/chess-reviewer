@@ -95,7 +95,8 @@ describe('accuracy & elo', () => {
   it('gives 100% for perfect moves and decays with loss', () => {
     expect(moveAccuracy(0)).toBeCloseTo(100, 0);
     expect(moveAccuracy(20)).toBeLessThan(moveAccuracy(5));
-    expect(gameAccuracy([100, 100, 10])).toBeLessThan(70);
+    expect(gameAccuracy([0, 0, 0])).toBe(100);
+    expect(gameAccuracy([0, 0, 30])).toBeLessThan(gameAccuracy([0, 0, 3]));
   });
   it('estimates higher elo for lower ACPL', () => {
     expect(acplEloModel.estimate({ acpl: 20 })).toBeGreaterThan(acplEloModel.estimate({ acpl: 80 }));
