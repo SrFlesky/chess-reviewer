@@ -1,0 +1,30 @@
+{
+  "name": "chess-game-review",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Chess game review app: import a game from Chess.com, Lichess or PGN and analyze it move by move with Stockfish.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm run dev -w apps/server\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/web",
+    "start": "npm run start -w apps/server",
+    "test": "npm run test -w apps/server && npm run test -w apps/web",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
