@@ -1,0 +1,40 @@
+.move-list {
+  overflow-y: auto;
+  max-height: 16rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.move-list__row {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr 1fr;
+  align-items: center;
+}
+.move-list__row:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.03);
+}
+.move-list__number {
+  color: var(--text-muted);
+  padding-left: 0.6rem;
+}
+.move-list__cell {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  margin: 1px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.move-list__cell:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+.move-list__cell--active {
+  background: rgba(255, 255, 255, 0.16);
+}

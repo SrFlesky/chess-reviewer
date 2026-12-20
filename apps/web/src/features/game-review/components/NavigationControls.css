@@ -1,0 +1,26 @@
+.nav-controls {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+.nav-controls__button {
+  height: 3rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+.nav-controls__button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+.nav-controls__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.nav-controls__button--primary {
+  background: var(--accent);
+}
