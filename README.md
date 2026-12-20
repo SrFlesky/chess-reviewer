@@ -6,7 +6,8 @@ Paste a **Chess.com** or **Lichess** game link (or a raw PGN) and get a move-by-
 - Coach panel with explanations (missed mates, hanging pieces, missed captures, best move…)
 - Top 3 engine lines for every position, with their evaluation
 - Evaluation bar, clickable evaluation graph, and the best move drawn as an arrow
-- Accuracy per player and an **estimated Elo** for the game
+- Accuracy per player and an **estimated Elo** for the game, calibrated against Chess.com
+- Results appear move by move while the engine is still running
 - Navigate with the buttons, the keyboard (← → Home End), autoplay, or by swiping the board on mobile
 - Responsive (mobile first), English and Spanish 🇪🇸 (easy to add more languages)
 
@@ -83,8 +84,11 @@ apps/
 
 A **miss** is a non-losing move that fails to punish the opponent's previous mistake.
 
-4. **Accuracy** per move: `103.1668 · e^(−0.04354 · winLoss) − 3.1669`, averaged with a blend of arithmetic and harmonic means.
-5. **Estimated Elo**: exponential fit on the average centipawn loss (ACPL). It is a one-game estimate — a trend, not a rating.
+4. **Accuracy per move**: Lichess' published curve `103.1668 · e^(−0.04354 · winLoss) − 3.1669`.
+5. **Game accuracy** (summary): `100 / (1 + (avgWinLoss / 5.9)^1.5)`, where `avgWinLoss` is the average win % the player lost per move. Chess.com's formula (CAPS2) is private, so this curve was fitted to real Chess.com Game Review results (`apps/web/test/fixtures/chesscomCalibration.js`).
+6. **Estimated Elo**: logistic curve on the game accuracy, fitted to Chess.com's estimated ratings. Chess.com also weighs position complexity, so a single game can differ by a few hundred points: use it as a trend, not a rating.
+
+To improve the calibration, add games (Chess.com accuracy, estimated rating and our per-move win% losses) to the fixture and refit the parameters in `accuracy.js` and `eloEstimate.js`. `npm test` checks the models stay within tolerance.
 
 ## Importing games
 
