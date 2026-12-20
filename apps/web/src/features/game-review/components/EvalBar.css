@@ -1,0 +1,49 @@
+.eval-bar {
+  position: relative;
+  width: 1.6rem;
+  flex-shrink: 0;
+  background: #403d39;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+.eval-bar--flipped {
+  flex-direction: column;
+}
+.eval-bar__white {
+  background: #f2f2f2;
+  transition: height 0.35s ease;
+}
+.eval-bar__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+.eval-bar__label--white {
+  bottom: 4px;
+  color: #403d39;
+}
+.eval-bar__label--black {
+  top: 4px;
+  color: #f2f2f2;
+}
+.eval-bar--flipped .eval-bar__label--white {
+  top: 4px;
+  bottom: auto;
+}
+.eval-bar--flipped .eval-bar__label--black {
+  bottom: 4px;
+  top: auto;
+}
+@media (max-width: 600px) {
+  .eval-bar {
+    width: 1.1rem;
+  }
+  .eval-bar__label {
+    font-size: 0.5rem;
+  }
+}
