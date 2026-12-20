@@ -1,0 +1,98 @@
+{
+  "app": {
+    "title": "Revisión de Partidas",
+    "tagline": "Pega una partida y deja que Stockfish te entrene jugada por jugada.",
+    "newGame": "Nueva partida",
+    "language": "Idioma"
+  },
+  "import": {
+    "label": "Link de la partida o PGN",
+    "placeholder": "https://www.chess.com/game/live/123456789\nhttps://lichess.org/AbCd1234\n— o pega un PGN —",
+    "detected": {
+      "chesscom": "Link de Chess.com detectado",
+      "lichess": "Link de Lichess detectado",
+      "pgn": "PGN detectado",
+      "unknown": "Entrada no reconocida"
+    },
+    "depth": "Profundidad del análisis",
+    "depths": { "fast": "Rápido", "normal": "Normal", "deep": "Profundo" },
+    "submit": "Analizar partida",
+    "loading": "Cargando partida…",
+    "example": "Probar un ejemplo",
+    "privacy": "El análisis corre en tu navegador. Solo el link se envía a nuestro servidor para descargar el PGN."
+  },
+  "errors": {
+    "INVALID_INPUT": "Pega un link de partida o un PGN.",
+    "UNSUPPORTED_SOURCE": "Solo se aceptan links de Chess.com y Lichess (o un PGN).",
+    "INVALID_PGN": "No se pudo leer ese PGN.",
+    "GAME_NOT_FOUND": "No se encontró la partida. ¿Ya terminó y es pública?",
+    "UPSTREAM_ERROR": "El sitio de ajedrez no respondió. Intenta de nuevo o pega el PGN.",
+    "UPSTREAM_RATE_LIMITED": "El sitio de ajedrez está limitando las peticiones. Espera un minuto o pega el PGN.",
+    "RATE_LIMITED": "Demasiadas peticiones. Espera un minuto e intenta de nuevo.",
+    "NETWORK": "No se pudo conectar con el servidor.",
+    "ENGINE": "El motor de ajedrez no pudo iniciar en este navegador.",
+    "INTERNAL": "Algo salió mal."
+  },
+  "review": {
+    "tabs": { "review": "Revisión", "summary": "Resumen" },
+    "analyzing": "Analizando {{done}} / {{total}}",
+    "start": "Posición inicial. Presiona → o desliza el tablero para recorrer la partida.",
+    "waiting": "Esperando al motor…",
+    "flip": "Girar tablero",
+    "showBest": "Mostrar mejor jugada",
+    "alternatives": "Opciones del motor",
+    "played": "jugada",
+    "depth": "profundidad {{depth}}"
+  },
+  "nav": {
+    "first": "Primera jugada",
+    "prev": "Jugada anterior",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "next": "Siguiente jugada",
+    "last": "Última jugada"
+  },
+  "summary": {
+    "accuracy": "Precisión",
+    "estimatedElo": "Elo estimado",
+    "acpl": "Pérdida media (centipeones)",
+    "confidence": { "low": "confianza baja", "medium": "confianza media", "high": "confianza alta" },
+    "eloDisclaimer": "Estimado a partir de la pérdida media de centipeones en esta sola partida. Tómalo como tendencia, no como rating.",
+    "rating": "Rating"
+  },
+  "classification": {
+    "brilliant": "Brillante",
+    "great": "Genial",
+    "best": "Mejor",
+    "excellent": "Excelente",
+    "good": "Buena",
+    "inaccuracy": "Imprecisión",
+    "mistake": "Error",
+    "miss": "Oportunidad perdida",
+    "blunder": "Error grave"
+  },
+  "pieces": { "p": "peón", "n": "caballo", "b": "alfil", "r": "torre", "q": "dama", "k": "rey" },
+  "explain": {
+    "headline": {
+      "brilliant": "¡{{move}} es brillante!",
+      "great": "¡{{move}} es una gran jugada!",
+      "best": "{{move}} es la mejor jugada.",
+      "excellent": "{{move}} es excelente.",
+      "good": "{{move}} es buena.",
+      "inaccuracy": "{{move}} es una imprecisión.",
+      "mistake": "{{move}} es un error.",
+      "miss": "{{move}} es una oportunidad perdida.",
+      "blunder": "{{move}} es un error grave."
+    },
+    "checkmate": "¡Jaque mate!",
+    "sacrifice": "Sacrificaste tu {{piece}} y el motor confirma que funciona.",
+    "onlyMove": "Era la única jugada que mantenía la posición.",
+    "missedMate": "Tenías mate en {{n}} empezando con {{best}}.",
+    "allowsMate": "Esto le permite a tu rival dar mate en {{n}}.",
+    "missedPunish": "La jugada anterior de tu rival fue un error. {{best}} lo habría castigado.",
+    "allowsCapture": "Esto permite {{reply}}, que gana tu {{piece}}.",
+    "missedCapture": "Podías ganar un(a) {{piece}} con {{best}}.",
+    "bestWas": "La mejor jugada era {{best}}.",
+    "evalChange": "La evaluación pasó de {{before}} a {{after}}."
+  }
+}

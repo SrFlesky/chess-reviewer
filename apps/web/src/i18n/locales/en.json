@@ -1,0 +1,98 @@
+{
+  "app": {
+    "title": "Chess Game Review",
+    "tagline": "Paste a game and let Stockfish coach you move by move.",
+    "newGame": "New game",
+    "language": "Language"
+  },
+  "import": {
+    "label": "Game link or PGN",
+    "placeholder": "https://www.chess.com/game/live/123456789\nhttps://lichess.org/AbCd1234\n— or paste a PGN —",
+    "detected": {
+      "chesscom": "Chess.com link detected",
+      "lichess": "Lichess link detected",
+      "pgn": "PGN detected",
+      "unknown": "Unrecognized input"
+    },
+    "depth": "Analysis depth",
+    "depths": { "fast": "Fast", "normal": "Normal", "deep": "Deep" },
+    "submit": "Analyze game",
+    "loading": "Loading game…",
+    "example": "Try an example",
+    "privacy": "Analysis runs in your browser. Only the game link is sent to our server to download the PGN."
+  },
+  "errors": {
+    "INVALID_INPUT": "Paste a game link or a PGN.",
+    "UNSUPPORTED_SOURCE": "Only Chess.com and Lichess links (or a PGN) are supported.",
+    "INVALID_PGN": "That PGN could not be read.",
+    "GAME_NOT_FOUND": "The game was not found. Is it finished and public?",
+    "UPSTREAM_ERROR": "The chess site did not respond. Try again or paste the PGN.",
+    "UPSTREAM_RATE_LIMITED": "The chess site is limiting requests. Wait a minute or paste the PGN.",
+    "RATE_LIMITED": "Too many requests. Wait a minute and try again.",
+    "NETWORK": "Could not reach the server.",
+    "ENGINE": "The chess engine could not start in this browser.",
+    "INTERNAL": "Something went wrong."
+  },
+  "review": {
+    "tabs": { "review": "Review", "summary": "Summary" },
+    "analyzing": "Analyzing {{done}} / {{total}}",
+    "start": "Starting position. Press → or swipe the board to go through the game.",
+    "waiting": "Waiting for the engine…",
+    "flip": "Flip board",
+    "showBest": "Show best move",
+    "alternatives": "Engine options",
+    "played": "played",
+    "depth": "depth {{depth}}"
+  },
+  "nav": {
+    "first": "First move",
+    "prev": "Previous move",
+    "play": "Play",
+    "pause": "Pause",
+    "next": "Next move",
+    "last": "Last move"
+  },
+  "summary": {
+    "accuracy": "Accuracy",
+    "estimatedElo": "Estimated rating",
+    "acpl": "Avg. centipawn loss",
+    "confidence": { "low": "low confidence", "medium": "medium confidence", "high": "high confidence" },
+    "eloDisclaimer": "Estimated from this single game's average centipawn loss. Use it as a trend, not as a rating.",
+    "rating": "Rating"
+  },
+  "classification": {
+    "brilliant": "Brilliant",
+    "great": "Great",
+    "best": "Best",
+    "excellent": "Excellent",
+    "good": "Good",
+    "inaccuracy": "Inaccuracy",
+    "mistake": "Mistake",
+    "miss": "Miss",
+    "blunder": "Blunder"
+  },
+  "pieces": { "p": "pawn", "n": "knight", "b": "bishop", "r": "rook", "q": "queen", "k": "king" },
+  "explain": {
+    "headline": {
+      "brilliant": "{{move}} is brilliant!",
+      "great": "{{move}} is a great move!",
+      "best": "{{move}} is the best move.",
+      "excellent": "{{move}} is excellent.",
+      "good": "{{move}} is good.",
+      "inaccuracy": "{{move}} is an inaccuracy.",
+      "mistake": "{{move}} is a mistake.",
+      "miss": "{{move}} is a missed opportunity.",
+      "blunder": "{{move}} is a blunder."
+    },
+    "checkmate": "Checkmate!",
+    "sacrifice": "You sacrificed your {{piece}} and the engine agrees it works.",
+    "onlyMove": "It was the only move that kept the position.",
+    "missedMate": "You had mate in {{n}} starting with {{best}}.",
+    "allowsMate": "This allows your opponent to mate in {{n}}.",
+    "missedPunish": "Your opponent's last move was a mistake. {{best}} would have punished it.",
+    "allowsCapture": "This allows {{reply}}, winning your {{piece}}.",
+    "missedCapture": "You could have won a {{piece}} with {{best}}.",
+    "bestWas": "The best move was {{best}}.",
+    "evalChange": "Evaluation went from {{before}} to {{after}}."
+  }
+}
