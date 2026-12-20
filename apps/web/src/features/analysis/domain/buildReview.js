@@ -99,65 +99,66 @@ export function evaluatePosition(position, engineResult) {
 }
 
 /**
- * Pure function: evaluated positions + moves → full move-by-move review.
- * @param {ReturnType<typeof evaluatePosition>[]} positions length = moves.length + 1
- * @param {ReturnType<typeof extractPositions>['moves']} moves
+ * Pure function: review ONE move. Needs the positions before/after it and the
+ * previous review (for "miss" detection). Used incrementally while analyzing.
+ * @param {ReturnType<typeof extractPositions>['moves'][number]} move
+ * @param {ReturnType<typeof evaluatePosition>} before
+ * @param {ReturnType<typeof evaluatePosition>} after
+ * @param {object | null} previousReview
  */
+export function buildMoveReview(move, before, after, previousReview) {
+  const { color } = move;
+  const winBefore = forColor(scoreToWinPercent(before.score), color, 50);
+  const winAfter = forColor(scoreToWinPercent(after.score), color, 50);
+  const topLine = before.lines[0] ?? null;
+  const isBest = topLine?.uci === move.uci || before.legalMoves === 1;
+  const winLoss = isBest ? 0 : Math.max(0, winBefore - winAfter);
+  const cpLoss = isBest
+    ? 0
+    : Math.max(0, forColor(scoreToCp(before.score), color) - forColor(scoreToCp(after.score), color));
+
+  const secondLine = before.lines[1];
+  const secondBestGap =
+    topLine && secondLine ? forColor(topLine.win, color, 50) - forColor(secondLine.win, color, 50) : null;
+
+  const classification = classifyMove({
+    winLoss,
+    winBefore,
+    winAfter,
+    isBestMove: isBest,
+    secondBestGap: before.legalMoves > 1 ? secondBestGap : null,
+    isSacrifice: isSacrifice(move),
+    previousOpponentClassification: previousReview?.classification ?? null,
+  });
+
+  const review = {
+    ...move,
+    scoreBefore: before.score,
+    scoreAfter: after.score,
+    winBefore,
+    winAfter,
+    winLoss,
+    cpLoss,
+    accuracy: moveAccuracy(winLoss),
+    classification,
+    isBest,
+    givesCheckmate: after.terminal === 'checkmate',
+    bestMove: topLine ? { uci: topLine.uci, san: topLine.san, captured: topLine.captured } : null,
+    alternatives: before.lines.map((line) => ({ ...line, isPlayed: line.uci === move.uci })),
+  };
+  const reply = after.lines[0];
+  review.explanation = buildExplanation({
+    move: review,
+    opponentBestReply: reply ? { san: reply.san, captured: reply.captured } : null,
+  });
+  return review;
+}
+
+/** All reviews at once (positions.length must be moves.length + 1). */
 export function buildMoveReviews(positions, moves) {
   const reviews = [];
   moves.forEach((move, index) => {
-    const before = positions[index];
-    const after = positions[index + 1];
-    const { color } = move;
-
-    const winBefore = forColor(scoreToWinPercent(before.score), color, 50);
-    const winAfter = forColor(scoreToWinPercent(after.score), color, 50);
-    const topLine = before.lines[0] ?? null;
-    const isBest = topLine?.uci === move.uci || before.legalMoves === 1;
-    const winLoss = isBest ? 0 : Math.max(0, winBefore - winAfter);
-    const cpLoss = isBest
-      ? 0
-      : Math.max(0, forColor(scoreToCp(before.score), color) - forColor(scoreToCp(after.score), color));
-
-    const secondLine = before.lines[1];
-    const secondBestGap =
-      topLine && secondLine ? forColor(topLine.win, color, 50) - forColor(secondLine.win, color, 50) : null;
-
-    const previousOpponent = reviews[index - 1]?.classification ?? null;
-    const classification = classifyMove({
-      winLoss,
-      winBefore,
-      winAfter,
-      isBestMove: isBest,
-      secondBestGap: before.legalMoves > 1 ? secondBestGap : null,
-      isSacrifice: isSacrifice({ ...move }),
-      previousOpponentClassification: previousOpponent,
-    });
-
-    const review = {
-      ...move,
-      scoreBefore: before.score,
-      scoreAfter: after.score,
-      winBefore,
-      winAfter,
-      winLoss,
-      cpLoss,
-      accuracy: moveAccuracy(winLoss),
-      classification,
-      isBest,
-      givesCheckmate: after.terminal === 'checkmate',
-      bestMove: topLine ? { uci: topLine.uci, san: topLine.san, captured: topLine.captured } : null,
-      alternatives: before.lines.map((line) => ({
-        ...line,
-        isPlayed: line.uci === move.uci,
-      })),
-    };
-    const reply = after.lines[0];
-    review.explanation = buildExplanation({
-      move: review,
-      opponentBestReply: reply ? { san: reply.san, captured: reply.captured } : null,
-    });
-    reviews.push(review);
+    reviews.push(buildMoveReview(move, positions[index], positions[index + 1], reviews[index - 1] ?? null));
   });
   return reviews;
 }

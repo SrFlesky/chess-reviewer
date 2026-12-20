@@ -40,11 +40,12 @@ describe('analyzeGame (fake engine)', () => {
     const progress = [];
     const result = await analyzeGame({ pgn: SCHOLARS_MATE }, engine, {
       depth: 10,
-      onProgress: (done, total) => progress.push([done, total]),
+      onUpdate: ({ done, total, moves }) => progress.push([done, total, moves.length]),
     });
 
     expect(result.moves).toHaveLength(7);
-    expect(progress.at(-1)).toEqual([8, 8]);
+    expect(progress[0]).toEqual([1, 8, 0]);
+    expect(progress.at(-1)).toEqual([8, 8, 7]);
 
     const nf6 = result.moves[5];
     expect(nf6.san).toBe('Nf6');
