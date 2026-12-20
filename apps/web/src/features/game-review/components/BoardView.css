@@ -17,17 +17,16 @@
 }
 .board-view__badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -14%;
+  right: -14%;
+  width: 46%;
+  aspect-ratio: 1;
   z-index: 5;
   pointer-events: none;
+  container-type: inline-size;
 }
 @media (max-width: 600px) {
   .board-view {
     gap: 0.3rem;
-  }
-  .board-view__badge {
-    top: -3px;
-    right: -3px;
   }
 }

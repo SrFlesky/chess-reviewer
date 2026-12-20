@@ -48,7 +48,7 @@ export function CoachPanel() {
     body = (
       <>
         <div className="coach-panel__headline-row">
-          <ClassificationBadge classification={move.classification} size="md" />
+          <ClassificationBadge classification={move.classification} size="lg" />
           <p className="coach-panel__headline">{translate(headline)}</p>
           <span className="coach-panel__score">{scoreLabel(position.score)}</span>
         </div>

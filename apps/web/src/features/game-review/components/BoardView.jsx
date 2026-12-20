@@ -41,7 +41,7 @@ export function BoardView() {
       {children}
       {classification && square === move.to && (
         <span className="board-view__badge">
-          <ClassificationBadge classification={classification} size="sm" />
+          <ClassificationBadge classification={classification} size="board" />
         </span>
       )}
     </div>
