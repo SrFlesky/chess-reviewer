@@ -1,0 +1,74 @@
+.game-summary__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) 1fr 1fr;
+  gap: 0.45rem 0.5rem;
+  align-items: center;
+  text-align: center;
+}
+.game-summary__row {
+  display: contents;
+}
+.game-summary__player {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-summary__label {
+  text-align: left;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.game-summary__label--class {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text);
+}
+.game-summary__accuracy {
+  font-size: 1.4rem;
+  font-weight: 800;
+  border-radius: 6px;
+  padding: 0.2rem 0;
+}
+.game-summary__accuracy--w {
+  background: #f2f2f2;
+  color: #262421;
+}
+.game-summary__accuracy--b {
+  background: #403d39;
+  color: #f2f2f2;
+}
+.game-summary__elo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+}
+.game-summary__elo small {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.game-summary__count {
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 0.2rem;
+}
+.game-summary__count:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+.game-summary__count:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+.game-summary__disclaimer {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 1rem 0 0;
+}
