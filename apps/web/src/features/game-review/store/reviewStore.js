@@ -17,6 +17,7 @@ export const useReviewStore = create((set, get) => ({
   orientation: 'white',
   depth: ANALYSIS_DEPTHS.normal,
   showBestMove: true,
+  showAlternatives: true,
 
   setDepth: (depth) => set({ depth }),
   startImport: () => set({ status: 'importing', error: null }),
@@ -49,6 +50,7 @@ export const useReviewStore = create((set, get) => ({
   stepPly: (delta) => get().goToPly(get().currentPly + delta),
   flipBoard: () => set((s) => ({ orientation: s.orientation === 'white' ? 'black' : 'white' })),
   toggleBestMove: () => set((s) => ({ showBestMove: !s.showBestMove })),
+  setShowAlternatives: (showAlternatives) => set({ showAlternatives }),
 }));
 
 /**

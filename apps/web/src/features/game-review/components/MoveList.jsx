@@ -40,9 +40,17 @@ export function MoveList() {
   const goToPly = useReviewStore((s) => s.goToPly);
   const containerRef = useRef(null);
 
+  // Scroll only inside the list: scrollIntoView would also scroll the page.
   useEffect(() => {
-    const active = containerRef.current?.querySelector(`[data-ply="${currentPly}"]`);
-    active?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    const container = containerRef.current;
+    const active = container?.querySelector(`[data-ply="${currentPly}"]`);
+    if (!active) return;
+    const top = active.offsetTop - container.offsetTop;
+    const bottom = top + active.offsetHeight;
+    if (top < container.scrollTop) container.scrollTo({ top, behavior: 'smooth' });
+    else if (bottom > container.scrollTop + container.clientHeight) {
+      container.scrollTo({ top: bottom - container.clientHeight, behavior: 'smooth' });
+    }
   }, [currentPly]);
 
   const rows = toRows(moves);

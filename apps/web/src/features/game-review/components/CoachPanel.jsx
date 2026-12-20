@@ -29,11 +29,13 @@ export function CoachPanel() {
   const current = useReviewStore(useShallow(selectCurrent));
   const status = useReviewStore((s) => s.status);
   const progress = useReviewStore((s) => s.progress);
-  const { move, position, isAnalyzed } = current;
+  const { move, position, isAnalyzed, ply } = current;
 
   let body;
+  let alternatives = null;
   if (!move) {
     body = <p className="coach-panel__headline">{t('review.start')}</p>;
+    if (current.isPositionAnalyzed) alternatives = <AlternativesList lines={position.lines} />;
   } else if (!isAnalyzed) {
     body = (
       <p className="coach-panel__headline">
@@ -41,6 +43,7 @@ export function CoachPanel() {
       </p>
     );
   } else {
+    alternatives = <AlternativesList lines={move.alternatives} playedUci={move.uci} />;
     const [headline, ...details] = move.explanation;
     body = (
       <>
@@ -61,13 +64,13 @@ export function CoachPanel() {
   }
 
   return (
-    <section className="coach-panel" aria-live="polite">
+    <section className="coach-panel" aria-live="polite" data-ply={ply}>
       <div className="coach-panel__avatar" aria-hidden="true">
         ♞
       </div>
       <div className="coach-panel__bubble">
         {body}
-        {move && isAnalyzed && <AlternativesList move={move} />}
+        {alternatives}
       </div>
     </section>
   );

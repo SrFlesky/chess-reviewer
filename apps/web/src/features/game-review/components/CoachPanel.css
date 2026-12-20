@@ -21,6 +21,8 @@
   color: #262421;
   border-radius: 10px;
   padding: 0.75rem 0.9rem;
+  /* Reserve space so the panel doesn't jump (and move the buttons) between moves. */
+  min-height: 15.5rem;
 }
 .coach-panel__headline-row {
   display: flex;
@@ -53,5 +55,6 @@
   }
   .coach-panel__bubble {
     padding: 0.6rem 0.7rem;
+    min-height: 14rem;
   }
 }
