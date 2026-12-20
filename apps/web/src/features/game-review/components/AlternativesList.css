@@ -1,0 +1,50 @@
+.alternatives {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+.alternatives summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #5d5b57;
+}
+.alternatives__list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.alternatives__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 4px;
+  background: #f3f3f3;
+}
+.alternatives__item--played {
+  outline: 2px solid var(--accent);
+}
+.alternatives__score {
+  min-width: 3.2rem;
+  text-align: center;
+  font-weight: 700;
+  border-radius: 3px;
+  background: #262421;
+  color: #fff;
+  padding: 0 0.3rem;
+}
+.alternatives__move {
+  font-weight: 700;
+}
+.alternatives__tag {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.alternatives__line {
+  color: #6b6965;
+  overflow-wrap: anywhere;
+}
