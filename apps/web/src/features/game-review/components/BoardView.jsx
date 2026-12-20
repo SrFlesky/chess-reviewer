@@ -49,7 +49,7 @@ export function BoardView() {
 
   return (
     <div className="board-view">
-      <EvalBar score={current.isAnalyzed ? position.score : null} orientation={orientation} />
+      <EvalBar score={current.isPositionAnalyzed ? position.score : null} orientation={orientation} />
       <div className="board-view__board" {...swipe}>
         <Chessboard
           options={{

@@ -20,3 +20,7 @@
   stroke: var(--accent);
   stroke-width: 2;
 }
+.eval-graph__pending {
+  fill: #5a5753;
+  opacity: 0.55;
+}

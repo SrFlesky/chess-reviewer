@@ -32,8 +32,13 @@ export const useReviewStore = create((set, get) => ({
       currentPly: 0,
       orientation: 'white',
     }),
-  setProgress: (done, total) => set({ progress: { done, total } }),
-  finishAnalysis: (analysis) => set({ analysis, status: 'ready' }),
+  /** Receives a streamed snapshot from analyzeGame (`summary` is set only when complete). */
+  updateAnalysis: (snapshot) =>
+    set({
+      analysis: snapshot,
+      progress: { done: snapshot.done, total: snapshot.total },
+      status: snapshot.summary ? 'ready' : 'analyzing',
+    }),
   failAnalysis: (code) => set({ status: 'error', error: code }),
   reset: () => set({ game: null, timeline: null, analysis: null, status: 'idle', error: null, currentPly: 0 }),
 
@@ -46,11 +51,27 @@ export const useReviewStore = create((set, get) => ({
   toggleBestMove: () => set((s) => ({ showBestMove: !s.showBestMove })),
 }));
 
-/** Derived data for the current ply. Use with `useShallow` (returns a new object). */
+/**
+ * Derived data for the current ply. Analysis arrives progressively, so a move
+ * may still be pending while earlier ones are reviewed.
+ * Use with `useShallow` (returns a new object).
+ */
 export function selectCurrent(state) {
   const { timeline, analysis, currentPly } = state;
   if (!timeline) return null;
-  const position = analysis?.positions[currentPly] ?? timeline.positions[currentPly];
-  const move = currentPly > 0 ? (analysis?.moves[currentPly - 1] ?? timeline.moves[currentPly - 1]) : null;
-  return { position, move, ply: currentPly, isAnalyzed: Boolean(analysis) };
+  const analyzedPosition = analysis?.positions[currentPly];
+  const analyzedMove = currentPly > 0 ? analysis?.moves[currentPly - 1] : undefined;
+  return {
+    position: analyzedPosition ?? timeline.positions[currentPly],
+    move: currentPly > 0 ? (analyzedMove ?? timeline.moves[currentPly - 1]) : null,
+    ply: currentPly,
+    isPositionAnalyzed: Boolean(analyzedPosition),
+    isAnalyzed: currentPly > 0 ? Boolean(analyzedMove) : Boolean(analyzedPosition),
+  };
+}
+
+/** Moves for lists: reviewed ones first, pending ones from the PGN. */
+export function selectMoves(state) {
+  const reviewed = state.analysis?.moves ?? [];
+  return [...reviewed, ...(state.timeline?.moves.slice(reviewed.length) ?? [])];
 }

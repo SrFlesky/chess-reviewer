@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { useReviewStore } from '../store/reviewStore.js';
+import { useShallow } from 'zustand/react/shallow';
+import { selectMoves, useReviewStore } from '../store/reviewStore.js';
 import { ClassificationBadge } from './ClassificationBadge.jsx';
 import './MoveList.css';
 
@@ -34,8 +35,7 @@ function MoveCell({ move, isActive, onSelect }) {
 }
 
 export function MoveList() {
-  const timeline = useReviewStore((s) => s.timeline);
-  const analysis = useReviewStore((s) => s.analysis);
+  const moves = useReviewStore(useShallow(selectMoves));
   const currentPly = useReviewStore((s) => s.currentPly);
   const goToPly = useReviewStore((s) => s.goToPly);
   const containerRef = useRef(null);
@@ -45,7 +45,7 @@ export function MoveList() {
     active?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [currentPly]);
 
-  const rows = toRows(analysis?.moves ?? timeline.moves);
+  const rows = toRows(moves);
 
   return (
     <div className="move-list" ref={containerRef}>

@@ -18,21 +18,22 @@ const MARKED = new Set([
 /** White-advantage area chart. Click anywhere to jump to that ply. */
 export function EvalGraph() {
   const analysis = useReviewStore((s) => s.analysis);
+  const totalPlies = useReviewStore((s) => s.timeline?.moves.length ?? 0);
   const currentPly = useReviewStore((s) => s.currentPly);
   const goToPly = useReviewStore((s) => s.goToPly);
 
   const { areaPath, points, step } = useMemo(() => {
     if (!analysis) return { areaPath: '', points: [], step: 0 };
-    const total = analysis.positions.length - 1;
-    const stepX = WIDTH / Math.max(1, total);
+    const stepX = WIDTH / Math.max(1, totalPlies);
     const pts = analysis.positions.map((position, ply) => ({
       x: ply * stepX,
       y: HEIGHT - (scoreToWinPercent(position.score) / 100) * HEIGHT,
       ply,
     }));
     const line = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L');
-    return { areaPath: `M0,${HEIGHT} L${line} L${WIDTH},${HEIGHT} Z`, points: pts, step: stepX };
-  }, [analysis]);
+    const lastX = pts.at(-1).x.toFixed(1);
+    return { areaPath: `M0,${HEIGHT} L${line} L${lastX},${HEIGHT} Z`, points: pts, step: stepX };
+  }, [analysis, totalPlies]);
 
   if (!analysis) return null;
 
@@ -53,6 +54,9 @@ export function EvalGraph() {
     >
       <rect width={WIDTH} height={HEIGHT} className="eval-graph__bg" />
       <path d={areaPath} className="eval-graph__area" />
+      {points.length > 0 && points.at(-1).x < WIDTH && (
+        <rect x={points.at(-1).x} width={WIDTH - points.at(-1).x} height={HEIGHT} className="eval-graph__pending" />
+      )}
       <line x1="0" x2={WIDTH} y1={HEIGHT / 2} y2={HEIGHT / 2} className="eval-graph__mid" />
       <line
         x1={currentPly * step}
@@ -63,7 +67,7 @@ export function EvalGraph() {
         vectorEffect="non-scaling-stroke"
       />
       {analysis.moves.map((move) =>
-        MARKED.has(move.classification) ? (
+        MARKED.has(move.classification) && points[move.ply] ? (
           <circle
             key={move.ply}
             cx={points[move.ply].x}

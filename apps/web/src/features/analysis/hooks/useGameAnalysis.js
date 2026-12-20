@@ -3,7 +3,7 @@ import { getEngine } from '../../engine/engineService.js';
 import { useReviewStore } from '../../game-review/store/reviewStore.js';
 import { analyzeGame } from '../domain/analyzeGame.js';
 
-/** Runs the engine whenever a new game is loaded; aborts if the game changes. */
+/** Runs the engine whenever a new game is loaded and streams results to the store. */
 export function useGameAnalysis() {
   const game = useReviewStore((s) => s.game);
   const depth = useReviewStore((s) => s.depth);
@@ -11,7 +11,7 @@ export function useGameAnalysis() {
   useEffect(() => {
     if (!game) return undefined;
     const controller = new AbortController();
-    const { setProgress, finishAnalysis, failAnalysis } = useReviewStore.getState();
+    const { updateAnalysis, failAnalysis } = useReviewStore.getState();
 
     (async () => {
       let engine;
@@ -22,12 +22,11 @@ export function useGameAnalysis() {
         return;
       }
       try {
-        const analysis = await analyzeGame(game, engine, {
+        await analyzeGame(game, engine, {
           depth,
           signal: controller.signal,
-          onProgress: (done, total) => !controller.signal.aborted && setProgress(done, total),
+          onUpdate: (snapshot) => !controller.signal.aborted && updateAnalysis(snapshot),
         });
-        if (!controller.signal.aborted) finishAnalysis(analysis);
       } catch (error) {
         if (error.name !== 'AbortError') failAnalysis('INTERNAL');
       }
