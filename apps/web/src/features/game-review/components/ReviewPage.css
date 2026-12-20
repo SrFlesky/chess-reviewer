@@ -1,0 +1,112 @@
+.review-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.review-page__board-column {
+  min-width: 0;
+}
+.review-page__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  background: var(--surface-1);
+  border-radius: 10px;
+  padding: 0.9rem;
+}
+.review-page__error {
+  margin: 0;
+  padding: 0.6rem;
+  border-radius: 6px;
+  background: #5c2321;
+  color: #ffd8d6;
+}
+.review-page__tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+.review-page__tab {
+  border: 0;
+  padding: 0.55rem;
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.review-page__tab--active {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.review-page__tab:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.review-page__toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.review-page__toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.review-page__flip {
+  border: 0;
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  background: var(--surface-3);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Mobile: navigation pinned to the bottom, within thumb reach. */
+@media (max-width: 899px) {
+  .review-page {
+    padding-bottom: 4.5rem;
+  }
+  .review-page__panel {
+    padding: 0.7rem;
+  }
+  .review-page__nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgba(38, 36, 33, 0.96);
+    backdrop-filter: blur(6px);
+  }
+  .move-list {
+    max-height: 10rem;
+  }
+}
+
+/* Desktop: board left, panel right (like Chess.com). */
+@media (min-width: 900px) {
+  .review-page {
+    grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+    align-items: start;
+  }
+  .review-page__panel {
+    position: sticky;
+    top: 1rem;
+  }
+  .review-page__nav {
+    margin-top: auto;
+  }
+}
